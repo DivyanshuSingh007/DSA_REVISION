@@ -20,3 +20,26 @@
         return cnt;
     }
 }
+
+!!Q : Length of longest subarray sum equals k
+// User function Template for Java
+
+class Solution {
+    public int longestSubarray(int[] arr, int k) {
+        // code here
+        Map<Integer, Integer> prefixSum = new HashMap<>();
+        int sum = 0, longest = 0;
+        for(int i = 0 ; i < arr.length; i++){
+            sum += arr[i];
+            if(sum == k){
+                longest = Math.max(longest, i + 1);
+            }
+            if(prefixSum.containsKey(sum - k)){
+                longest = Math.max(longest, i - prefixSum.get(sum - k));
+            }
+            if(!prefixSum.containsKey(sum)) prefixSum.put(sum, i);
+        }
+        return longest;
+    }
+}
+
